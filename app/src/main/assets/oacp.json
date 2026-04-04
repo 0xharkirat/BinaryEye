@@ -1,0 +1,128 @@
+{
+  "oacpVersion": "0.3",
+  "appId": "__APPLICATION_ID__",
+  "displayName": "BinaryEye",
+  "appDomains": ["barcode", "qr_code", "scanner"],
+  "appKeywords": ["barcode", "qr code", "scan", "scanner", "qr", "code"],
+  "appAliases": ["binary eye", "barcode scanner", "qr scanner"],
+  "capabilities": [
+    {
+      "id": "scan_barcode",
+      "description": "Open BinaryEye camera to scan a QR code or barcode.",
+      "domain": "scanner",
+      "aliases": [
+        "scan a QR code", "scan a barcode", "read a code",
+        "open barcode scanner", "scan code", "read QR"
+      ],
+      "examples": [
+        "scan a QR code",
+        "scan a barcode with BinaryEye",
+        "open the barcode scanner",
+        "read this code"
+      ],
+      "keywords": ["scan", "qr", "barcode", "camera", "read", "code", "scanner"],
+      "disambiguationHints": [
+        "Use this when the user wants to scan a code using the live camera viewfinder.",
+        "Do not use this when the user wants to scan from a saved image — use scan_from_image.",
+        "Do not use for taking photos — that is Libre Camera."
+      ],
+      "parameters": [],
+      "confirmation": "never",
+      "executionMessage": "Opening BinaryEye camera to scan a code.",
+      "visibility": "public",
+      "requiresForeground": true,
+      "completionMode": "foreground_handoff",
+      "sensitivity": "low",
+      "idempotent": true,
+      "invoke": {
+        "android": {
+          "type": "activity",
+          "action": "__APPLICATION_ID__.oacp.ACTION_SCAN_BARCODE"
+        }
+      }
+    },
+    {
+      "id": "scan_from_image",
+      "description": "Scan a QR code or barcode from a saved image or photo.",
+      "domain": "scanner",
+      "aliases": [
+        "scan from image", "scan from photo", "read code from picture",
+        "decode image", "scan QR from photo"
+      ],
+      "examples": [
+        "scan a QR code from an image",
+        "read a barcode from a photo",
+        "decode a code from a picture"
+      ],
+      "keywords": ["scan", "image", "photo", "picture", "decode", "qr", "barcode"],
+      "disambiguationHints": [
+        "Use this when the user wants to scan a code from a saved image or photo.",
+        "Do not use this when the user wants to use the live camera — use scan_barcode."
+      ],
+      "parameters": [],
+      "confirmation": "never",
+      "executionMessage": "Opening BinaryEye to scan a code from an image.",
+      "visibility": "public",
+      "requiresForeground": true,
+      "completionMode": "foreground_handoff",
+      "sensitivity": "low",
+      "idempotent": true,
+      "invoke": {
+        "android": {
+          "type": "activity",
+          "action": "__APPLICATION_ID__.oacp.ACTION_SCAN_FROM_IMAGE"
+        }
+      }
+    },
+    {
+      "id": "create_barcode",
+      "description": "Create a new barcode or QR code from text or a URL.",
+      "domain": "scanner",
+      "aliases": [
+        "generate a QR code", "make a barcode", "create a code",
+        "encode as QR", "generate barcode"
+      ],
+      "examples": [
+        "create a QR code for https://example.com",
+        "generate a barcode with the text hello",
+        "make a QR code"
+      ],
+      "keywords": ["create", "generate", "make", "qr", "barcode", "encode"],
+      "disambiguationHints": [
+        "Use this when the user wants to create or generate a new barcode or QR code.",
+        "Do not use this when the user wants to scan or read an existing code."
+      ],
+      "parameters": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "Text or URL to encode in the barcode",
+          "examples": ["https://example.com", "Hello World"],
+          "prompt": "What text or URL should be encoded?"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "Barcode format (defaults to QR code)",
+          "examples": ["qr_code", "ean_13", "code_128"],
+          "default": "qr_code"
+        }
+      ],
+      "confirmation": "never",
+      "executionMessage": "Creating a barcode with BinaryEye.",
+      "visibility": "public",
+      "requiresForeground": true,
+      "completionMode": "foreground_handoff",
+      "sensitivity": "low",
+      "idempotent": true,
+      "invoke": {
+        "android": {
+          "type": "activity",
+          "action": "__APPLICATION_ID__.oacp.ACTION_CREATE_BARCODE"
+        }
+      }
+    }
+  ]
+}

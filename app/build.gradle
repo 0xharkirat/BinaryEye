@@ -65,6 +65,10 @@ android {
 }
 
 dependencies {
+	// OACP SDK
+	implementation files('libs/oacp-android-release.aar')
+	implementation "androidx.annotation:annotation:1.7.1"
+
 	// Kotlin
 	implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 	implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
