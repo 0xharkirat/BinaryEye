@@ -191,6 +191,17 @@ class CameraActivity : AppCompatActivity() {
 		) {
 			handleSendText(intent)
 		}
+
+		// OACP: create barcode from voice command content
+		if (intent?.action?.endsWith(".oacp.ACTION_CREATE_BARCODE") == true) {
+			val content = intent.getStringExtra("content")
+				?: intent.getStringExtra("org.oacp.extra.content")
+			if (!content.isNullOrEmpty()) {
+				startActivity(EncodeActivity.newIntent(this, content))
+				finish()
+				return
+			}
+		}
 	}
 
 	override fun onDestroy() {
