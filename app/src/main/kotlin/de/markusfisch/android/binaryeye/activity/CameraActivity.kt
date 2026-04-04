@@ -202,6 +202,22 @@ class CameraActivity : AppCompatActivity() {
 				return
 			}
 		}
+
+		// OACP: scan from image — auto-open image picker after layout is ready
+		if (intent?.action?.endsWith(".oacp.ACTION_SCAN_FROM_IMAGE") == true) {
+			window.decorView.post {
+				@Suppress("DEPRECATION")
+				startActivityForResult(
+					Intent.createChooser(
+						Intent(Intent.ACTION_GET_CONTENT).apply {
+							type = "image/*"
+						},
+						getString(R.string.pick_image_file)
+					),
+					PICK_FILE_RESULT_CODE
+				)
+			}
+		}
 	}
 
 	override fun onDestroy() {
