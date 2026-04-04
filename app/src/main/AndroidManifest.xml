@@ -60,6 +60,16 @@
 			android:name=".activity.CameraActivity"
 			android:label="@string/scan_code"
 			android:exported="true">
+			<!-- OACP: scan barcode (opens camera viewfinder) -->
+			<intent-filter>
+				<action android:name="${applicationId}.oacp.ACTION_SCAN_BARCODE"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+			</intent-filter>
+			<!-- OACP: create barcode (opens barcode creator) -->
+			<intent-filter>
+				<action android:name="${applicationId}.oacp.ACTION_CREATE_BARCODE"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+			</intent-filter>
 			<intent-filter android:label="@string/compose_barcode">
 				<action android:name="android.intent.action.SEND"/>
 				<category android:name="android.intent.category.DEFAULT"/>
@@ -97,6 +107,11 @@
 			android:label="@string/pick_code_to_scan"
 			android:exported="true"
 			tools:ignore="AppLinkUrlError">
+			<!-- OACP: scan from image (opens image picker) -->
+			<intent-filter>
+				<action android:name="${applicationId}.oacp.ACTION_SCAN_FROM_IMAGE"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+			</intent-filter>
 			<intent-filter android:label="@string/decode_barcode">
 				<action android:name="android.intent.action.SEND"/>
 				<category android:name="android.intent.category.DEFAULT"/>
@@ -177,5 +192,6 @@
 		<meta-data
 			android:name="android.app.searchable"
 			android:resource="@xml/searchable"/>
+		<!-- No OacpReceiver needed — all actions are activity type -->
 	</application>
 </manifest>
