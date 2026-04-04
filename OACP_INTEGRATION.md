@@ -64,10 +64,27 @@ Intent filters are placed on the **specific target Activity** rather than a gene
 - `scan_from_image` → opens directly in PickActivity (image picker)
 - No intermediate routing needed
 
+## App-specific intent handling
+
+CameraActivity reads the OACP intent and routes to the correct screen:
+
+```kotlin
+// In CameraActivity.onCreate(), after existing intent handling:
+if (intent?.action?.endsWith(".oacp.ACTION_CREATE_BARCODE") == true) {
+    val content = intent.getStringExtra("content")
+    if (!content.isNullOrEmpty()) {
+        startActivity(EncodeActivity.newIntent(this, content))
+        finish()
+        return
+    }
+}
+```
+
+This demonstrates the key principle: **the SDK handles discovery and dispatch, but the app handles routing to the correct screen and reading parameters.**
+
 ## Next steps
 
-- Read OACP intent extras in CameraActivity to handle `create_barcode` action (switch to barcode creation mode, read `content` parameter)
-- Potentially return scan results via `OacpResult` (would need adding a broadcast receiver for result reporting)
+- Return scan results via `OacpResult` (would need adding a broadcast receiver for result reporting)
 
 ## Testing
 
